@@ -1,0 +1,109 @@
+{
+  "release_id": "R-27",
+  "manifest_version": "2026-08-08.1",
+  "components": [
+    {
+      "component_id": "encoder-core",
+      "owner": "representation-research",
+      "current_revision": "enc-v5",
+      "previous_revision": "enc-v4",
+      "required_suite": "quality_regression",
+      "dependencies": [],
+      "rollback_minutes": 9,
+      "blast_radius": 85,
+      "rollbackable": true
+    },
+    {
+      "component_id": "feature-pipeline",
+      "owner": "ml-platform",
+      "current_revision": "feat-v8",
+      "previous_revision": "feat-v7",
+      "required_suite": "data_drift",
+      "dependencies": [
+        "encoder-core"
+      ],
+      "rollback_minutes": 7,
+      "blast_radius": 55,
+      "rollbackable": true
+    },
+    {
+      "component_id": "retrieval-index",
+      "owner": "retrieval-systems",
+      "current_revision": "ret-v3",
+      "previous_revision": "ret-v2",
+      "required_suite": "retrieval_relevance",
+      "dependencies": [
+        "feature-pipeline"
+      ],
+      "rollback_minutes": 5,
+      "blast_radius": 70,
+      "rollbackable": true
+    },
+    {
+      "component_id": "ranker-api",
+      "owner": "ranking-runtime",
+      "current_revision": "rank-v7",
+      "previous_revision": "rank-v6",
+      "required_suite": "latency_canary",
+      "dependencies": [
+        "encoder-core",
+        "retrieval-index"
+      ],
+      "rollback_minutes": 8,
+      "blast_radius": 80,
+      "rollbackable": true
+    },
+    {
+      "component_id": "safety-gate",
+      "owner": "safety-evaluation",
+      "current_revision": "safe-v4",
+      "previous_revision": "safe-v3",
+      "required_suite": "safety_redteam",
+      "dependencies": [],
+      "rollback_minutes": 8,
+      "blast_radius": 90,
+      "rollbackable": true
+    },
+    {
+      "component_id": "policy-router",
+      "owner": "release-orchestration",
+      "current_revision": "router-v5",
+      "previous_revision": "router-v4",
+      "required_suite": "policy_consistency",
+      "dependencies": [
+        "safety-gate"
+      ],
+      "rollback_minutes": 6,
+      "blast_radius": 60,
+      "rollbackable": true
+    },
+    {
+      "component_id": "shadow-monitor",
+      "owner": "ml-platform",
+      "current_revision": "mon-v2",
+      "previous_revision": "mon-v1",
+      "required_suite": "monitor_integrity",
+      "dependencies": [
+        "policy-router"
+      ],
+      "rollback_minutes": 4,
+      "blast_radius": 65,
+      "rollbackable": true
+    },
+    {
+      "component_id": "serving-bundle",
+      "owner": "serving-platform",
+      "current_revision": "serve-v10",
+      "previous_revision": "serve-v9",
+      "required_suite": "integration_soak",
+      "dependencies": [
+        "ranker-api",
+        "policy-router",
+        "shadow-monitor"
+      ],
+      "rollback_minutes": 10,
+      "blast_radius": 100,
+      "rollbackable": true
+    }
+  ]
+}
